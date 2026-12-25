@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr Gaurav Gupta's clinic | Meera Clinic, New Palasia, Indore</title>
+<meta name="description" content="Consult Dr Gaurav Gupta at Meera clinic, behind Meera chemist, Near Janjeerwala Square, New Palasia, Indore 452005. Call +91 99932 67568.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F5F3EE'/><rect x='13' y='6' width='6' height='20' rx='1.5' fill='%230F766E'/><rect x='6' y='13' width='20' height='6' rx='1.5' fill='%230F766E'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:      #f5f3ee;
+    --sc-surface:     #ffffff;
+    --sc-ink:         #172026;
+    --sc-ink-soft:    #4b5963;
+    --sc-accent:      #0f766e;
+    --sc-accent-ink:  #ffffff;
+    --sc-font-display: "Manrope", system-ui, sans-serif;
+    --sc-font-text:    "IBM Plex Sans", system-ui, sans-serif;
+    --sc-font-mono:    "IBM Plex Sans", system-ui, sans-serif;
+    --sc-shadow-color: 195 22% 14%;
+    --sc-r-sm: 6px;
+    --sc-r-md: 10px;
+    --desk-border: color-mix(in oklab, #172026 14%, transparent);
+    --desk-border-strong: color-mix(in oklab, #172026 24%, transparent);
+    --desk-tint: #ebf3f1;
+    --sc-e1: 0 1px 2px hsl(var(--sc-shadow-color) / 0.08),
+             0 4px 12px -2px hsl(var(--sc-shadow-color) / 0.06);
+    --sc-e2: 0 2px 6px hsl(var(--sc-shadow-color) / 0.07),
+             0 12px 26px -6px hsl(var(--sc-shadow-color) / 0.10);
+  }
+
+  body {
+    background: var(--sc-canvas);
+    color: var(--sc-ink);
+    font-family: var(--sc-font-text);
+  }
+
+  /* App-style Clinical Desk Chrome (no marketing nav) */
+  .desk-chrome {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--sc-z-chrome);
+    background: color-mix(in oklab, #ffffff 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--desk-border);
+  }
+
+  .desk-chrome__inner {
+    max-width: var(--sc-maxw);
+    margin-inline: auto;
+    padding: 0.65rem var(--sc-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .desk-id {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .desk-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--sc-accent);
+    flex-shrink: 0;
+  }
+
+  .desk-id__title {
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--sc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .desk-id__area {
+    font-size: 0.78rem;
+    color: var(--sc-ink-soft);
+    white-space: nowrap;
+  }
+
+  .desk-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    background: var(--sc-canvas);
+    padding: 0.22rem;
+    border-radius: var(--sc-r-sm);
+    border: 1px solid var(--desk-border);
+  }
+
+  .desk-tab {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    padding: 0.38rem 0.72rem;
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--sc-ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--sc-d-fast) var(--sc-ease-out),
+                color var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .desk-tab:hover { color: var(--sc-ink); }
+  .desk-tab[aria-selected="true"] {
+    background: var(--sc-surface);
+    color: var(--sc-ink);
+    box-shadow: var(--sc-e1);
+    font-weight: 600;
+  }
+
+  .desk-call-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sc-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .desk-call-link:hover { text-decoration: underline; }
+
+  /* Pinned Live Workbench Stage */
+  .workbench-stage {
+    padding-top: 3.7rem;
+    padding-bottom: 1.2rem;
+    background: var(--sc-canvas);
+  }
+
+  .workbench-shell {
+    height: 100%;
+    max-width: var(--sc-maxw);
+    margin-inline: auto;
+    padding: clamp(0.85rem, 2vh, 1.4rem) var(--sc-gutter);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.7rem;
+  }
+
+  .workbench-viewport {
+    position: relative;
+    background: var(--sc-surface);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-md);
+    box-shadow: var(--sc-e2);
+    overflow: hidden;
+  }
+
+  .panel {
+    position: absolute;
+    inset: 0;
+    padding: clamp(1.25rem, 2.8vw, 2.5rem);
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    background: var(--sc-surface);
+  }
+
+  .panel__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .panel__eyebrow {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
+  }
+
+  .panel__title {
+    font-family: var(--sc-font-display);
+    font-size: clamp(1.65rem, 2.8vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--sc-ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .panel__sub {
+    font-size: clamp(0.95rem, 1.1vw, 1.06rem);
+    line-height: 1.54;
+    color: var(--sc-ink-soft);
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  /* Trust & Quick Facts Strip */
+  .facts-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .fact-cell {
+    background: var(--sc-canvas);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-sm);
+    padding: 0.7rem 0.85rem;
+  }
+
+  .fact-cell__k {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sc-ink-soft);
+  }
+
+  .fact-cell__v {
+    display: block;
+    margin-top: 0.16rem;
+    font-family: var(--sc-font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--sc-ink);
+  }
+
+  /* Interactive Visit Reason Selector */
+  .reason-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .reason-btn {
+    appearance: none;
+    text-align: left;
+    background: var(--sc-canvas);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-sm);
+    padding: 0.62rem 0.8rem;
+    cursor: pointer;
+    transition: border-color var(--sc-d-fast) var(--sc-ease-out),
+                background var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .reason-btn:hover { border-color: var(--desk-border-strong); }
+  .reason-btn[aria-pressed="true"] {
+    background: var(--desk-tint);
+    border-color: var(--sc-accent);
+  }
+  .reason-btn__label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sc-ink);
+  }
+  .reason-btn__hint {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--sc-ink-soft);
+    margin-top: 0.1rem;
+  }
+
+  /* Media Frame inside Panel */
+  .desk-photo {
+    margin: 0;
+    position: relative;
+    border-radius: var(--sc-r-sm);
+    overflow: hidden;
+    border: 1px solid var(--desk-border);
+    background: var(--sc-canvas);
+    aspect-ratio: 4 / 3;
+    width: 100%;
+  }
+
+  .desk-photo--wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .desk-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .desk-photo__cap {
+    margin: 0.45rem 0 0;
+    font-size: 0.78rem;
+    color: var(--sc-ink-soft);
+  }
+
+  /* Checklist Card */
+  .check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.68rem 0.85rem;
+    background: var(--sc-canvas);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-sm);
+    font-size: 0.88rem;
+    line-height: 1.44;
+    color: var(--sc-ink);
+  }
+
+  .check-mark {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--sc-accent);
+    color: var(--sc-accent-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 0.1rem;
+  }
+
+  /* Landmark Card */
+  .address-card {
+    background: var(--sc-canvas);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .address-card__line {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--sc-ink);
+    line-height: 1.46;
+  }
+
+  /* Live Visit Slip Input Form (Panel 3) */
+  .slip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sc-ink);
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: var(--sc-canvas);
+    border: 1px solid var(--desk-border-strong);
+    border-radius: var(--sc-r-sm);
+    font-size: 0.86rem;
+    color: var(--sc-ink);
+  }
+  .field-input:focus {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 1px;
+    border-color: var(--sc-accent);
+  }
+
+  .slip-preview {
+    background: var(--desk-tint);
+    border: 1px solid color-mix(in oklab, #0f766e 26%, transparent);
+    border-radius: var(--sc-r-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .slip-preview__kicker {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
+  }
+
+  .slip-preview__body {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--sc-ink);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.15rem;
+    background: var(--sc-accent);
+    color: var(--sc-accent-ink);
+    border: 1px solid var(--sc-accent);
+    border-radius: var(--sc-r-sm);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--sc-d-fast) var(--sc-ease-out),
+                transform var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .btn-solid:hover { background: #0c625b; }
+  .btn-solid:active { transform: scale(0.97); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.05rem;
+    background: var(--sc-surface);
+    color: var(--sc-ink);
+    border: 1px solid var(--desk-border-strong);
+    border-radius: var(--sc-r-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color var(--sc-d-fast) var(--sc-ease-out),
+                background var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .btn-outline:hover {
+    border-color: var(--sc-ink);
+    background: var(--sc-canvas);
+  }
+
+  /* Bottom Dossier Status Strip */
+  .dossier-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--sc-surface);
+    border: 1px solid var(--desk-border);
+    border-radius: var(--sc-r-sm);
+    font-size: 0.78rem;
+    color: var(--sc-ink-soft);
+  }
+
+  .dossier-progress {
+    flex: 1;
+    max-width: 14rem;
+    height: 4px;
+    background: var(--sc-canvas);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .dossier-progress__bar {
+    height: 100%;
+    width: 100%;
+    background: var(--sc-accent);
+    transform-origin: left center;
+    transform: scaleX(0.25);
+  }
+
+  /* Mobile Art Direction (< 860px) */
+  @media (max-width: 860px) {
+    .desk-id__area, .desk-call-link { display: none; }
+    .desk-chrome__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+      padding: 0.48rem var(--sc-gutter);
+    }
+    .desk-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.15rem;
+    }
+    .desk-tab {
+      padding: 0.32rem 0.25rem;
+      font-size: 0.7rem;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .workbench-stage {
+      padding-top: 4.9rem;
+      padding-bottom: 0.45rem;
+    }
+    .workbench-shell {
+      padding: 0.4rem var(--sc-gutter);
+      gap: 0.4rem;
+    }
+    .panel {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      align-content: start;
+      gap: 0.6rem;
+      padding: 0.85rem;
+    }
+    .panel__col { gap: 0.55rem; }
+    .panel__eyebrow { font-size: 0.68rem; }
+    .panel__title { font-size: 1.28rem; line-height: 1.12; }
+    .panel__sub { font-size: 0.8rem; line-height: 1.38; }
+    .desk-photo { aspect-ratio: 16 / 9; max-height: 8.5rem; }
+    .desk-photo__cap { display: none; }
+    .facts-row { gap: 0.4rem; }
+    .fact-cell { padding: 0.42rem 0.55rem; }
+    .fact-cell__k { font-size: 0.65rem; }
+    .fact-cell__v { font-size: 0.92rem; }
+    .reason-grid { gap: 0.35rem; }
+    .reason-btn { padding: 0.45rem 0.55rem; }
+    .reason-btn__label { font-size: 0.76rem; }
+    .reason-btn__hint { display: none; }
+    .check-list { gap: 0.35rem; }
+    .check-list li { padding: 0.45rem 0.6rem; font-size: 0.78rem; line-height: 1.35; }
+    .address-card { padding: 0.6rem 0.75rem; gap: 0.25rem; }
+    .address-card__line { font-size: 0.78rem; line-height: 1.35; }
+    .field-row { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .field-input { padding: 0.45rem 0.55rem; font-size: 0.78rem; }
+    .slip-preview { padding: 0.55rem 0.7rem; }
+    .slip-preview__body { font-size: 0.76rem; line-height: 1.38; }
+    .btn-solid, .btn-outline { padding: 0.52rem 0.78rem; font-size: 0.76rem; }
+    .dossier-footer { font-size: 0.7rem; padding: 0.4rem 0.65rem; }
+    .dossier-progress { max-width: 5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sc-reveal] { clip-path: none !important; }
+    .desk-photo img { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="desk-chrome" aria-label="Patient desk navigation">
+  <div class="desk-chrome__inner">
+    <div class="desk-id">
+      <span class="desk-status-dot" aria-hidden="true"></span>
+      <span class="desk-id__title">Dr Gaurav Gupta's clinic</span>
+      <span class="desk-id__area">Meera Clinic · New Palasia</span>
+    </div>
+    <div class="desk-tabs" role="tablist" aria-label="Visit desk sections">
+      <button type="button" class="desk-tab" role="tab" aria-selected="true" data-tab-p="0.04">Desk</button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-tab-p="0.33">Visit Prep</button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-tab-p="0.58">Route</button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-tab-p="0.88">Book Slot</button>
+    </div>
+    <a class="desk-call-link" href="tel:+919993267568">+91 99932 67568</a>
+  </div>
+</header>
+
+<main id="top">
+  <section data-sc-act="pin" data-sc-span="3.8">
+    <div data-sc-stage class="workbench-stage" data-sc-verify-state="desk-0">
+      <div class="workbench-shell">
+        <div class="workbench-viewport">
+
+          <!-- STATE 0: CONSULTATION DESK (Greet immediately at p=0, begins crossfade at 0.14) -->
+          <div class="panel" data-panel-p="0.04" data-sc-cue="0 0.26 0 0.45">
+            <div class="panel__col">
+              <span class="panel__eyebrow">New Palasia · Ghar Ke Paas Bharosemand Care</span>
+              <h1 class="panel__title">Dr Gaurav Gupta's clinic, Meera Clinic</h1>
+              <p class="panel__sub">
+                Janjeerwala Square ke paas shaant aur seedhi doctor consultation. Aap kis wajah se aana chahte hain, neeche chunein taaki aapka visit slip yahin taiyaar ho jaaye.
+              </p>
+              <div class="facts-row">
+                <div class="fact-cell">
+                  <span class="fact-cell__k">Google Rating</span>
+                  <span class="fact-cell__v">5.0 ★ (10 reviews)</span>
+                </div>
+                <div class="fact-cell">
+                  <span class="fact-cell__k">Direct Clinic Phone</span>
+                  <span class="fact-cell__v">+91 99932 67568</span>
+                </div>
+              </div>
+              <div class="reason-grid" role="group" aria-label="Select reason for visit">
+                <button type="button" class="reason-btn" data-reason="Nayi Tabiyat / Checkup" aria-pressed="true">
+                  <span class="reason-btn__label">Nayi Tabiyat / Checkup</span>
+                  <span class="reason-btn__hint">Bukhar, khansi ya general salah</span>
+                </button>
+                <button type="button" class="reason-btn" data-reason="Purani Report Review" aria-pressed="false">
+                  <span class="reason-btn__label">Purani Report Review</span>
+                  <span class="reason-btn__hint">Blood test ya chalte ilaaj ki jaanch</span>
+                </button>
+                <button type="button" class="reason-btn" data-reason="Family Member Visit" aria-pressed="false">
+                  <span class="reason-btn__label">Family Member Visit</span>
+                  <span class="reason-btn__hint">Ghar ke buzurgon ya bachon ke liye</span>
+                </button>
+                <button type="button" class="reason-btn" data-reason="Follow-up Consultation" aria-pressed="false">
+                  <span class="reason-btn__label">Follow-up Consultation</span>
+                  <span class="reason-btn__hint">Pichle checkup ke baad agli salah</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel__col">
+              <figure class="desk-photo desk-photo--wide">
+                <img data-sc-parallax="-0.45" src="assets/gupta-desk.webp" width="1600" height="900" alt="Morning-lit wooden consultation desk with stethoscope and prescription pad">
+              </figure>
+              <p class="desk-photo__cap">Meera Clinic consultation desk, New Palasia, Indore</p>
+            </div>
+          </div>
+
+          <!-- STATE 1: VISIT PREP CHECKLIST -->
+          <div class="panel" data-panel-p="0.33" data-sc-cue="0.14 0.52 0.22 0.22">
+            <div class="panel__col">
+              <figure class="desk-photo">
+                <img src="assets/gupta-waiting.webp" width="1400" height="1050" alt="Calm sunlit clinic waiting room with wooden bench seating and indoor plant">
+              </figure>
+              <p class="desk-photo__cap">Shaant waiting area, jahan har patient ko samay dekar suna jata hai</p>
+            </div>
+            <div class="panel__col">
+              <span class="panel__eyebrow">Aane Se Pehle Taiyaari</span>
+              <h2 class="panel__title" id="prepHeading">Checkup ke liye kya saath rakhein</h2>
+              <p class="panel__sub">
+                Aane se pehle purani reports aur dawai ki list saath rakhein, taaki consultation mein aapki poori baat aaram se samjhi ja sake.
+              </p>
+              <ul class="check-list" id="prepChecklist">
+                <li><span class="check-mark" aria-hidden="true">✓</span><span>Kab se takleef hai aur kya lakshan hain, iska chhota note bana lein</span></li>
+                <li><span class="check-mark" aria-hidden="true">✓</span><span>Abhi jo bhi dawai chal rahi hai uska parcha ya photo phone mein rakhein</span></li>
+                <li><span class="check-mark" aria-hidden="true">✓</span><span>Pichli lab reports ya BP/sugar reading ho toh saath le kar aayein</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- STATE 2: NEW PALASIA ROUTE & LANDMARK -->
+          <div class="panel" data-panel-p="0.58" data-sc-cue="0.44 0.78 0.22 0.22">
+            <div class="panel__col">
+              <span class="panel__eyebrow">Janjeerwala Square · New Palasia</span>
+              <h2 class="panel__title">Meera Chemist ke peeche, aasaan pahunch</h2>
+              <p class="panel__sub">
+                Janjeerwala Square ke bilkul paas hone ki wajah se New Palasia aur aas-paas ke parivaaron ke liye clinic pahunchna behad aasaan hai.
+              </p>
+              <div class="address-card">
+                <span class="address-card__line"><strong>Address:</strong> Meera clinic, behind Meera chemist, Near Janjeerwala Square, New Palasia, Indore 452005</span>
+                <span class="address-card__line"><strong>Category:</strong> Doctor · 5.0 ★ (10 Google Reviews)</span>
+              </div>
+              <div class="btn-row">
+                <a class="btn-solid" href="https://www.google.com/maps/search/?api=1&query=Meera+clinic+behind+Meera+chemist+Near+Janjeerwala+Square+New+Palasia+Indore+452005" target="_blank" rel="noopener">Open in Google Maps</a>
+                <a class="btn-outline" href="tel:+919993267568">Call +91 99932 67568</a>
+              </div>
+            </div>
+            <div class="panel__col">
+              <figure class="desk-photo" data-sc-reveal="up" data-sc-reveal-at="0.42 0.58">
+                <img src="assets/gupta-lane.webp" width="1400" height="1050" alt="Sunlit tree-lined New Palasia neighborhood street outside clinic and pharmacy">
+              </figure>
+              <p class="desk-photo__cap">Near Janjeerwala Square, New Palasia, Indore 452005</p>
+            </div>
+          </div>
+
+          <!-- STATE 3: LIVE VISIT SLIP COMPOSER (Holds cleanly at end) -->
+          <div class="panel" data-panel-p="0.88" data-sc-cue="0.70">
+            <div class="panel__col">
+              <span class="panel__eyebrow">Aaj Ka Slot Confirm Karein</span>
+              <h2 class="panel__title">Seedha call karein ya apna visit slip bhejein</h2>
+              <p class="panel__sub">
+                Clinic timings aur aaj ka slot confirm karne ke liye apna naam likhein aur seedha call ya WhatsApp karein.
+              </p>
+              <form class="slip-form" id="slipForm" action="https://wa.me/919993267568" method="get" target="_blank">
+                <div class="field-row">
+                  <label class="field-label">
+                    Patient Name
+                    <input class="field-input" id="patientName" type="text" placeholder="Jaise: Rajesh Sharma" autocomplete="name">
+                  </label>
+                  <label class="field-label">
+                    Visit Note (Optional)
+                    <input class="field-input" id="patientNote" type="text" placeholder="Jaise: Aaj shaam ka slot">
+                  </label>
+                </div>
+                <input type="hidden" name="text" id="waHiddenText" value="">
+                <div class="btn-row">
+                  <a class="btn-solid" href="tel:+919993267568">Call +91 99932 67568</a>
+                  <button type="submit" class="btn-outline" id="sendWaBtn">Send Slip on WhatsApp</button>
+                </div>
+              </form>
+            </div>
+            <div class="panel__col">
+              <div class="slip-preview" aria-live="polite">
+                <span class="slip-preview__kicker">Live Pre-Visit Slip · Dr Gaurav Gupta</span>
+                <p class="slip-preview__body" id="slipPreviewText">
+                  Namaste Dr Gaurav Gupta Clinic (Meera Clinic, New Palasia), mujhe Nayi Tabiyat / Checkup ke liye aaj ka slot aur clinic timings confirm karne hain.
+                </p>
+              </div>
+              <div class="address-card">
+                <span class="address-card__line">Meera clinic, behind Meera chemist, Near Janjeerwala Square, New Palasia, Indore 452005</span>
+                <span class="address-card__line">Direct Helpline: +91 99932 67568 · 5.0 ★ (10 Google Reviews)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="dossier-footer">
+          <span id="dossierStatus">Selected: Nayi Tabiyat / Checkup</span>
+          <div class="dossier-progress" aria-hidden="true">
+            <div class="dossier-progress__bar" id="dossierBar"></div>
+          </div>
+          <span>New Palasia, Indore 452005</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+  ScrollCraft.mount(document.body);
+
+  (function () {
+    var pinAct = document.querySelector('[data-sc-act="pin"]');
+    var stage = document.querySelector('.workbench-stage');
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.desk-tab'));
+    var dossierBar = document.getElementById('dossierBar');
+    var dossierStatus = document.getElementById('dossierStatus');
+
+    function getRawP() {
+      if (!pinAct) return 0;
+      var rect = pinAct.getBoundingClientRect();
+      var travel = Math.max(pinAct.offsetHeight - window.innerHeight, 1);
+      var p = -rect.top / travel;
+      return Math.max(0, Math.min(1, p));
+    }
+
+    function scrollToActP(p) {
+      if (!pinAct) return;
+      var top = pinAct.getBoundingClientRect().top + window.scrollY;
+      var travel = Math.max(pinAct.offsetHeight - window.innerHeight, 1);
+      window.scrollTo({ top: Math.round(top + travel * p), behavior: 'smooth' });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        scrollToActP(parseFloat(tab.getAttribute('data-tab-p')) || 0);
+      });
+    });
+
+    document.addEventListener('focusin', function (e) {
+      var panel = e.target && e.target.closest ? e.target.closest('.panel') : null;
+      if (!panel || !pinAct) return;
+      var targetP = parseFloat(panel.getAttribute('data-panel-p'));
+      var currentP = getRawP();
+      if (!isNaN(targetP) && Math.abs(currentP - targetP) > 0.14) {
+        var top = pinAct.getBoundingClientRect().top + window.scrollY;
+        var travel = Math.max(pinAct.offsetHeight - window.innerHeight, 1);
+        window.scrollTo({ top: Math.round(top + travel * targetP), behavior: 'instant' });
+      }
+    });
+
+    function syncWorkbench() {
+      if (!pinAct) return;
+      var p = getRawP();
+      var active = p < 0.21 ? 0 : p < 0.48 ? 1 : p < 0.74 ? 2 : 3;
+      tabs.forEach(function (t, idx) {
+        t.setAttribute('aria-selected', idx === active ? 'true' : 'false');
+      });
+      if (dossierBar) {
+        dossierBar.style.transform = 'scaleX(' + Math.max(0.16, Math.min(1, p)).toFixed(4) + ')';
+      }
+      if (stage) {
+        stage.setAttribute('data-sc-verify-state', 'panel-' + active + '-q' + Math.round(p * 10));
+        stage.setAttribute('data-sc-verify-hold', p >= 0.85 ? 'true' : 'false');
+      }
+    }
+    window.addEventListener('scroll', syncWorkbench, { passive: true });
+    window.addEventListener('resize', syncWorkbench);
+    syncWorkbench();
+
+    // Live Visit Slip state machine
+    var checklistMap = {
+      'Nayi Tabiyat / Checkup': [
+        'Kab se takleef hai aur kya lakshan hain, iska chhota note bana lein',
+        'Abhi jo bhi dawai chal rahi hai uska parcha ya photo phone mein rakhein',
+        'Pichli lab reports ya BP/sugar reading ho toh saath le kar aayein'
+      ],
+      'Purani Report Review': [
+        'Saari blood test, X-ray ya sonography reports date ke hisaab se file karein',
+        'Pichle doctor ka prescription aur current dawaiyon ki list saath rakhein',
+        'Sugar ya blood pressure ki recent readings likh kar laayein'
+      ],
+      'Family Member Visit': [
+        'Buzurg ya bache ki umar aur purani medical history note kar lein',
+        'Chalte hue regular medicines ya supplements ke naam saath rakhein',
+        'Agar chalne mein dikkat ho toh New Palasia clinic par aane se pehle call karein'
+      ],
+      'Follow-up Consultation': [
+        'Pichle visit ka parcha aur prescribed medicines saath le kar aayein',
+        'Dawai ke baad tabiyat mein kya badlaav aaya, woh point note karein',
+        'Nayi reports karwayi hon toh unki hard copy ya phone photo rakhein'
+      ]
+    };
+
+    var selectedReason = 'Nayi Tabiyat / Checkup';
+    var reasonBtns = Array.prototype.slice.call(document.querySelectorAll('.reason-btn'));
+    var prepHeading = document.getElementById('prepHeading');
+    var prepChecklist = document.getElementById('prepChecklist');
+    var patientName = document.getElementById('patientName');
+    var patientNote = document.getElementById('patientNote');
+    var slipPreviewText = document.getElementById('slipPreviewText');
+    var waHiddenText = document.getElementById('waHiddenText');
+
+    function updateSlip() {
+      var nameVal = patientName && patientName.value.trim() ? patientName.value.trim() : '';
+      var noteVal = patientNote && patientNote.value.trim() ? patientNote.value.trim() : '';
+      var msg = 'Namaste Dr Gaurav Gupta Clinic (Meera Clinic, New Palasia), ';
+      if (nameVal) msg += 'mera naam ' + nameVal + ' hai. ';
+      msg += 'Mujhe ' + selectedReason + ' ke liye aaj ka slot aur clinic timings confirm karne hain.';
+      if (noteVal) msg += ' Note: ' + noteVal + '.';
+      if (slipPreviewText) slipPreviewText.textContent = msg;
+      if (waHiddenText) waHiddenText.value = msg;
+      if (dossierStatus) dossierStatus.textContent = 'Selected: ' + selectedReason;
+    }
+
+    reasonBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedReason = btn.getAttribute('data-reason') || 'Nayi Tabiyat / Checkup';
+        reasonBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        if (prepHeading) prepHeading.textContent = selectedReason + ' ke liye taiyaari';
+        var items = checklistMap[selectedReason] || checklistMap['Nayi Tabiyat / Checkup'];
+        if (prepChecklist) {
+          prepChecklist.innerHTML = items.map(function (item) {
+            return '<li><span class="check-mark" aria-hidden="true">✓</span><span>' + item + '</span></li>';
+          }).join('');
+        }
+        updateSlip();
+      });
+    });
+
+    if (patientName) patientName.addEventListener('input', updateSlip);
+    if (patientNote) patientNote.addEventListener('input', updateSlip);
+    updateSlip();
+  })();
+</script>
+</body>
+</html>
